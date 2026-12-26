@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unveröffentlicht
+
+## 0.1.0 – 2026-12-26
+- Icon der Integration (hell und dunkel, `brand/`, T-242)
 - Integration „WordPress Insights“ 0.1.0: Einrichtung über die Oberfläche, erneute Anmeldung, Neukonfiguration, sechs Sensoren mit 7-Tage-Verlauf, Diagnose ohne Zugangsdaten, optionale TLS-Verbindung (T-233, T-238)
 - README, Lizenz (MIT), HACS-Metadaten, Tests
 - Doku: Lesezugriff auf die WordPress-Datenbank einrichten und prüfen (`docs/datenbankzugriff.md`, T-230)
