@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WordPress verbinden",
+        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf.",
+        "data": {
+          "name": "Name der Website",
+          "host": "Datenbank-Host",
+          "port": "Port",
+          "database": "Datenbankname",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "table_prefix": "Tabellenpräfix",
+          "time_zone": "Zeitzone der WordPress-Seite",
+          "ssl": "Verbindung verschlüsseln (TLS)"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf.",
+        "data": {
+          "host": "Datenbank-Host",
+          "port": "Port",
+          "database": "Datenbankname",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "table_prefix": "Tabellenpräfix",
+          "time_zone": "Zeitzone der WordPress-Seite",
+          "ssl": "Verbindung verschlüsseln (TLS)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Die Datenbank hat die Zugangsdaten abgelehnt.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Datenbank ist nicht erreichbar.",
+      "invalid_auth": "Benutzername oder Passwort abgelehnt.",
+      "no_permission": "Dem Datenbankbenutzer fehlt das nötige Leserecht.",
+      "unknown_database": "Diese Datenbank gibt es nicht.",
+      "table_missing": "Die Tabelle von WP Statistics wurde nicht gefunden. Prüfe das Tabellenpräfix.",
+      "incompatible_schema": "Diese Version von WP Statistics wird nicht unterstützt.",
+      "invalid_prefix": "Das Tabellenpräfix darf nur Buchstaben, Ziffern und Unterstriche enthalten.",
+      "invalid_time_zone": "Unbekannte Zeitzone (Beispiel: Europe/Berlin).",
+      "tls_unavailable": "Der Server bietet keine verschlüsselte Verbindung.",
+      "unknown": "Unerwarteter Fehler. Siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Diese Website ist bereits eingerichtet.",
+      "reauth_successful": "Erneut angemeldet.",
+      "reconfigure_successful": "Verbindung geändert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "visitors_today": {
+        "name": "Besucher heute",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_yesterday": {
+        "name": "Besucher gestern",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_month": {
+        "name": "Besucher diesen Monat",
+        "unit_of_measurement": "Besucher"
+      },
+      "views_today": {
+        "name": "Seitenaufrufe heute",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_yesterday": {
+        "name": "Seitenaufrufe gestern",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_month": {
+        "name": "Seitenaufrufe diesen Monat",
+        "unit_of_measurement": "Aufrufe"
+      }
+    }
+  }
+}

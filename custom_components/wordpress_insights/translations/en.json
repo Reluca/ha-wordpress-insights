@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect WordPress",
+        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read.",
+        "data": {
+          "name": "Name of the website",
+          "host": "Database host",
+          "port": "Port",
+          "database": "Database name",
+          "username": "Username",
+          "password": "Password",
+          "table_prefix": "Table prefix",
+          "time_zone": "Time zone of the WordPress site",
+          "ssl": "Encrypt the connection (TLS)"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read.",
+        "data": {
+          "host": "Database host",
+          "port": "Port",
+          "database": "Database name",
+          "username": "Username",
+          "password": "Password",
+          "table_prefix": "Table prefix",
+          "time_zone": "Time zone of the WordPress site",
+          "ssl": "Encrypt the connection (TLS)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The database rejected the credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The database cannot be reached.",
+      "invalid_auth": "Username or password rejected.",
+      "no_permission": "The database user lacks the required read permission.",
+      "unknown_database": "This database does not exist.",
+      "table_missing": "The WP Statistics table was not found. Check the table prefix.",
+      "incompatible_schema": "This WP Statistics version is not supported.",
+      "invalid_prefix": "The table prefix may only contain letters, digits and underscores.",
+      "invalid_time_zone": "Unknown time zone (example: Europe/Berlin).",
+      "tls_unavailable": "The server offers no encrypted connection.",
+      "unknown": "Unexpected error. See the log."
+    },
+    "abort": {
+      "already_configured": "This website is already configured.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Connection updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "visitors_today": {
+        "name": "Visitors today",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_yesterday": {
+        "name": "Visitors yesterday",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_month": {
+        "name": "Visitors this month",
+        "unit_of_measurement": "visitors"
+      },
+      "views_today": {
+        "name": "Page views today",
+        "unit_of_measurement": "views"
+      },
+      "views_yesterday": {
+        "name": "Page views yesterday",
+        "unit_of_measurement": "views"
+      },
+      "views_month": {
+        "name": "Page views this month",
+        "unit_of_measurement": "views"
+      }
+    }
+  }
+}
