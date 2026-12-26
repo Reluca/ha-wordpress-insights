@@ -42,4 +42,4 @@ Erwartung: Zahl; `ERROR 1142 ... DELETE command denied`; `ERROR 1143 ... command
 
 ## Hinweis
 
-Die Verbindung im Test war unverschlüsselt (`--skip-ssl`). Ob die Integration TLS unterstützt, wird in T-232 entschieden.
+Die Verbindung im Test war unverschlüsselt (`--skip-ssl`). Die Integration bietet TLS als Option (Standard aus), ohne Prüfung des Serverzertifikats.
