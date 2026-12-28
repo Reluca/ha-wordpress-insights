@@ -1,7 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.1.1 – 2026-12-28
 - Doku: Installation über den Home-Assistant-Marketplace (früher HACS) beschrieben
+- CI: HACS-Prüfung ohne Ausnahmen (Voraussetzung für die Aufnahme in den Marketplace, T-249)
 
 ## 0.1.0 – 2026-12-26
 - Icon der Integration (hell und dunkel, `brand/`, T-242)
