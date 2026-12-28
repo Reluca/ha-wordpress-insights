@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unveröffentlicht
+- Doku: Installation über den Home-Assistant-Marketplace (früher HACS) beschrieben
 
 ## 0.1.0 – 2026-12-26
 - Icon der Integration (hell und dunkel, `brand/`, T-242)
