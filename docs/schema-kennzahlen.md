@@ -46,3 +46,16 @@ IP, Browser, Ort und Benutzer-ID bleiben gesperrt. Die Tabellenrechte aus T-230 
 ## Test
 
 `bash testdb/test.sh` (Docker): künstliche Daten, prüft Werte, Spaltensperre und Schreibsperre.
+
+## Erweiterungen in 0.2.0 (T-235)
+
+Grundlage: Quellcode WP Statistics 14.17.3 und WordPress 7.2.
+
+| Kennzahl | Definition |
+|---|---|
+| 7/30/90/365 Tage | inklusive heute (`DateRange`); Vorzeitraum gleich lang direkt davor |
+| Tageswert | Besucherzeilen; sind sie gelöscht, `statistics_summary_totals` |
+| Gesamt | vorhandene Besucherzeilen + `statistics_historical` (`visitors`, `visits`), in die das Löschen verschiebt |
+| Meistgelesen | `statistics_pages`, Typen `post` und `page`, nur veröffentlichte |
+| Kommentare | wie `get_comment_count`: `0` wartend, `1` freigegeben, `spam`, `trash`; ohne Typ `note` |
+| Updates | serialisierte Site-Transients; Core: Angebote mit `response = upgrade`, ohne ausgeblendete |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 – 2026-12-28
+- Drei zuschaltbare Gruppen (Optionen): erweiterte Statistik, Inhalte und Kommentare, Wartung (T-235)
+- Kalender der geplanten Beiträge, Ereignis für neue wartende Kommentare, Reparaturhinweis bei fehlenden Rechten
+- Name und Zeitzone können bei der Einrichtung aus WordPress übernommen werden
+- `docs/setup.sql` (Sichten und Rechte), Doku deutsch und englisch mit Beispiel-Automationen
+- Manifest: Kategorien für den Marketplace
+- README neu aufgebaut (Werte, Einrichtung, Datenschutz, Fehlerbehebung)
+- Bekannte Einschränkung: mit externem Objekt-Cache (z. B. Redis) sind WordPress-Version und Updates unbekannt
+- Bestehende Einrichtungen aus 0.1.x laufen unverändert weiter
+
 ## 0.1.1 – 2026-12-28
 - Doku: Installation über den Home-Assistant-Marketplace (früher HACS) beschrieben
 - CI: HACS-Prüfung ohne Ausnahmen (Voraussetzung für die Aufnahme in den Marketplace, T-249)

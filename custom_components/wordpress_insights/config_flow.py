@@ -8,7 +8,12 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import (
     CONF_HOST,
     CONF_NAME,
@@ -17,6 +22,7 @@ from homeassistant.const import (
     CONF_SSL,
     CONF_USERNAME,
 )
+from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
@@ -32,9 +38,13 @@ from .const import (
     DEFAULT_PORT,
     DEFAULT_PREFIX,
     DOMAIN,
+    OPTIONAL_GROUPS,
 )
-from .coordinator import create_provider
+from .coordinator import create_database
+from .core.models import SiteInfo
 from .core.provider import ProviderError
+from .providers.wordpress import WordPressProvider
+from .providers.wp_statistics import WPStatisticsProvider
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,9 +58,15 @@ def _schema(defaults: Mapping[str, Any], *, with_name: bool) -> vol.Schema:
             return vol.Required(key)
         return vol.Required(key, description={"suggested_value": value})
 
+    def optional(key: str) -> vol.Optional:
+        # Leer = aus WordPress übernehmen.
+        return vol.Optional(
+            key, description={"suggested_value": defaults.get(key)}, default=""
+        )
+
     fields: dict[Any, Any] = {}
     if with_name:
-        fields[required(CONF_NAME, DEFAULT_NAME)] = str
+        fields[optional(CONF_NAME)] = str
     fields.update(
         {
             required(CONF_HOST): str,
@@ -67,7 +83,7 @@ def _schema(defaults: Mapping[str, Any], *, with_name: bool) -> vol.Schema:
                 },
                 default="",
             ): str,
-            required(CONF_TIME_ZONE): str,
+            optional(CONF_TIME_ZONE): str,
             vol.Required(CONF_SSL, default=defaults.get(CONF_SSL, False)): bool,
         }
     )
@@ -85,11 +101,26 @@ class InsightsConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> InsightsOptionsFlow:
+        return InsightsOptionsFlow()
+
+    async def _site_info(self, data: Mapping[str, Any]) -> SiteInfo:
+        """Titel und Zeitzone aus WordPress, sofern die Sicht dafür eingerichtet ist."""
+        provider = WordPressProvider(create_database(data))
+        try:
+            return await self.hass.async_add_executor_job(provider.site_info)
+        except ProviderError:
+            return SiteInfo(None, None)
+
     async def _validate(self, data: dict[str, Any]) -> dict[str, str]:
-        if await dt_util.async_get_time_zone(data[CONF_TIME_ZONE]) is None:
+        if data.get(CONF_TIME_ZONE) and (
+            await dt_util.async_get_time_zone(data[CONF_TIME_ZONE]) is None
+        ):
             return {CONF_TIME_ZONE: "invalid_time_zone"}
         try:
-            provider = create_provider(data)
+            provider = WPStatisticsProvider(create_database(data))
             await self.hass.async_add_executor_job(provider.check)
         except ProviderError as err:
             return {"base": err.reason}
@@ -98,21 +129,34 @@ class InsightsConfigFlow(ConfigFlow, domain=DOMAIN):
             return {"base": "unknown"}
         return {}
 
+    async def _complete_time_zone(
+        self, data: dict[str, Any], info: SiteInfo | None = None
+    ) -> None:
+        if data.get(CONF_TIME_ZONE):
+            return
+        zone = (info or await self._site_info(data)).time_zone
+        if not zone or await dt_util.async_get_time_zone(zone) is None:
+            zone = self.hass.config.time_zone
+        data[CONF_TIME_ZONE] = zone
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             data = dict(user_input)
-            name = data.pop(CONF_NAME).strip() or DEFAULT_NAME
+            name = data.pop(CONF_NAME, "").strip()
             await self.async_set_unique_id(_unique_id(data))
             self._abort_if_unique_id_configured()
             if not (errors := await self._validate(data)):
-                return self.async_create_entry(title=name, data=data)
-        defaults = user_input or {CONF_TIME_ZONE: self.hass.config.time_zone}
+                info = await self._site_info(data)
+                await self._complete_time_zone(data, info)
+                return self.async_create_entry(
+                    title=name or info.title or DEFAULT_NAME, data=data
+                )
         return self.async_show_form(
             step_id="user",
-            data_schema=_schema(defaults, with_name=True),
+            data_schema=_schema(user_input or {}, with_name=True),
             errors=errors,
         )
 
@@ -130,6 +174,7 @@ class InsightsConfigFlow(ConfigFlow, domain=DOMAIN):
             ):
                 return self.async_abort(reason="already_configured")
             if not (errors := await self._validate(data)):
+                await self._complete_time_zone(data)
                 return self.async_update_reload_and_abort(
                     entry, unique_id=unique_id, data=data
                 )
@@ -162,4 +207,25 @@ class InsightsConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
             errors=errors,
+        )
+
+
+class InsightsOptionsFlow(OptionsFlowWithReload):
+    """Zuschalten der Gruppen."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        group, default=self.config_entry.options.get(group, False)
+                    ): bool
+                    for group in OPTIONAL_GROUPS
+                }
+            ),
         )

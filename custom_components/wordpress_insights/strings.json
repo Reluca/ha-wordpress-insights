@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect WordPress",
-        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read.",
+        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read. Name and time zone may stay empty: they are then taken from WordPress (time zone otherwise from Home Assistant).",
         "data": {
           "name": "Name of the website",
           "host": "Database host",
@@ -18,7 +18,7 @@
       },
       "reconfigure": {
         "title": "Change connection",
-        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read.",
+        "description": "Read-only access to the WordPress database with WP Statistics 14.x. Use a database user that may only read. Name and time zone may stay empty: they are then taken from WordPress (time zone otherwise from Home Assistant).",
         "data": {
           "host": "Database host",
           "port": "Port",
@@ -82,7 +82,217 @@
       "views_month": {
         "name": "Page views this month",
         "unit_of_measurement": "views"
+      },
+      "visitors_7d": {
+        "name": "Visitors 7 days",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_30d": {
+        "name": "Visitors 30 days",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_90d": {
+        "name": "Visitors 90 days",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_365d": {
+        "name": "Visitors 365 days",
+        "unit_of_measurement": "visitors"
+      },
+      "visitors_total": {
+        "name": "Visitors total",
+        "unit_of_measurement": "visitors"
+      },
+      "views_7d": {
+        "name": "Page views 7 days",
+        "unit_of_measurement": "views"
+      },
+      "views_30d": {
+        "name": "Page views 30 days",
+        "unit_of_measurement": "views"
+      },
+      "views_90d": {
+        "name": "Page views 90 days",
+        "unit_of_measurement": "views"
+      },
+      "views_365d": {
+        "name": "Page views 365 days",
+        "unit_of_measurement": "views"
+      },
+      "views_total": {
+        "name": "Page views total",
+        "unit_of_measurement": "views"
+      },
+      "top_today": {
+        "name": "Most read today"
+      },
+      "top_7d": {
+        "name": "Most read 7 days"
+      },
+      "top_30d": {
+        "name": "Most read 30 days"
+      },
+      "channels": {
+        "name": "Top channel"
+      },
+      "referrers": {
+        "name": "Top referrer"
+      },
+      "countries": {
+        "name": "Top country"
+      },
+      "devices": {
+        "name": "Top device"
+      },
+      "browsers": {
+        "name": "Top browser"
+      },
+      "platforms": {
+        "name": "Top operating system"
+      },
+      "excluded_30d": {
+        "name": "Excluded hits 30 days",
+        "unit_of_measurement": "hits"
+      },
+      "comments_pending": {
+        "name": "Comments pending",
+        "unit_of_measurement": "comments"
+      },
+      "comments_approved": {
+        "name": "Comments approved",
+        "unit_of_measurement": "comments"
+      },
+      "comments_today": {
+        "name": "Comments today",
+        "unit_of_measurement": "comments"
+      },
+      "comments_spam": {
+        "name": "Comments spam",
+        "unit_of_measurement": "comments"
+      },
+      "comments_trash": {
+        "name": "Comments in trash",
+        "unit_of_measurement": "comments"
+      },
+      "posts_published": {
+        "name": "Posts published",
+        "unit_of_measurement": "posts"
+      },
+      "posts_draft": {
+        "name": "Post drafts",
+        "unit_of_measurement": "posts"
+      },
+      "posts_scheduled": {
+        "name": "Posts scheduled",
+        "unit_of_measurement": "posts"
+      },
+      "posts_pending": {
+        "name": "Posts pending review",
+        "unit_of_measurement": "posts"
+      },
+      "posts_month": {
+        "name": "Posts this month",
+        "unit_of_measurement": "posts"
+      },
+      "posts_year": {
+        "name": "Posts this year",
+        "unit_of_measurement": "posts"
+      },
+      "pages_published": {
+        "name": "Pages published",
+        "unit_of_measurement": "pages"
+      },
+      "media": {
+        "name": "Media",
+        "unit_of_measurement": "files"
+      },
+      "categories": {
+        "name": "Categories",
+        "unit_of_measurement": "categories"
+      },
+      "tags": {
+        "name": "Tags",
+        "unit_of_measurement": "tags"
+      },
+      "users": {
+        "name": "Registered users",
+        "unit_of_measurement": "users"
+      },
+      "next_scheduled": {
+        "name": "Next scheduled post"
+      },
+      "last_post": {
+        "name": "Latest post"
+      },
+      "days_since_last_post": {
+        "name": "Days since last post"
+      },
+      "wordpress_version": {
+        "name": "WordPress version"
+      },
+      "core_updates": {
+        "name": "WordPress update",
+        "unit_of_measurement": "updates"
+      },
+      "plugin_updates": {
+        "name": "Plugin updates",
+        "unit_of_measurement": "updates"
+      },
+      "theme_updates": {
+        "name": "Theme updates",
+        "unit_of_measurement": "updates"
+      },
+      "active_plugins": {
+        "name": "Active plugins",
+        "unit_of_measurement": "plugins"
+      },
+      "active_theme": {
+        "name": "Active theme"
       }
+    },
+    "calendar": {
+      "scheduled_posts": {
+        "name": "Scheduled posts"
+      }
+    },
+    "event": {
+      "new_comment": {
+        "name": "New pending comment",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "pending_comment": "Pending comment"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Additional values",
+        "description": "Each group needs its own read permissions (see documentation, setup.sql). If a permission is missing, only that group is unavailable.",
+        "data": {
+          "statistics": "Extended statistics (long periods, rankings)",
+          "content": "Content and comments",
+          "maintenance": "Maintenance (version, updates, plugins)"
+        }
+      }
+    }
+  },
+  "issues": {
+    "group_statistics": {
+      "title": "{site}: group \"extended statistics\" unavailable",
+      "description": "The database user lacks read permissions or the views are missing. Run the setup SQL from the documentation (docs/setup.sql) or disable the group in the integration options."
+    },
+    "group_content": {
+      "title": "{site}: group \"content and comments\" unavailable",
+      "description": "The database user lacks read permissions or the views are missing. Run the setup SQL from the documentation (docs/setup.sql) or disable the group in the integration options."
+    },
+    "group_maintenance": {
+      "title": "{site}: group \"maintenance\" unavailable",
+      "description": "The database user lacks read permissions or the views are missing. Run the setup SQL from the documentation (docs/setup.sql) or disable the group in the integration options."
     }
   }
 }

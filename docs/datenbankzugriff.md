@@ -40,6 +40,10 @@ mariadb --skip-ssl -h <DB-HOST> -u wp_ha_ro -p <DB> -e "SELECT ip FROM wp_statis
 
 Erwartung: Zahl; `ERROR 1142 ... DELETE command denied`; `ERROR 1143 ... command denied ... column 'ip'`.
 
+## Weitere Werte
+
+Die zuschaltbaren Gruppen ab 0.2.0 brauchen zusätzliche Sichten und Rechte: [werte.md](werte.md), [setup.sql](setup.sql).
+
 ## Hinweis
 
 Die Verbindung im Test war unverschlüsselt (`--skip-ssl`). Die Integration bietet TLS als Option (Standard aus), ohne Prüfung des Serverzertifikats.

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "WordPress verbinden",
-        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf.",
+        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf. Name und Zeitzone können leer bleiben: Sie werden dann aus WordPress übernommen (Zeitzone sonst aus Home Assistant).",
         "data": {
           "name": "Name der Website",
           "host": "Datenbank-Host",
@@ -18,7 +18,7 @@
       },
       "reconfigure": {
         "title": "Verbindung ändern",
-        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf.",
+        "description": "Lesender Zugriff auf die WordPress-Datenbank mit WP Statistics 14.x. Verwende einen Datenbankbenutzer, der nur lesen darf. Name und Zeitzone können leer bleiben: Sie werden dann aus WordPress übernommen (Zeitzone sonst aus Home Assistant).",
         "data": {
           "host": "Datenbank-Host",
           "port": "Port",
@@ -82,7 +82,217 @@
       "views_month": {
         "name": "Seitenaufrufe diesen Monat",
         "unit_of_measurement": "Aufrufe"
+      },
+      "visitors_7d": {
+        "name": "Besucher 7 Tage",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_30d": {
+        "name": "Besucher 30 Tage",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_90d": {
+        "name": "Besucher 90 Tage",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_365d": {
+        "name": "Besucher 365 Tage",
+        "unit_of_measurement": "Besucher"
+      },
+      "visitors_total": {
+        "name": "Besucher gesamt",
+        "unit_of_measurement": "Besucher"
+      },
+      "views_7d": {
+        "name": "Seitenaufrufe 7 Tage",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_30d": {
+        "name": "Seitenaufrufe 30 Tage",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_90d": {
+        "name": "Seitenaufrufe 90 Tage",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_365d": {
+        "name": "Seitenaufrufe 365 Tage",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "views_total": {
+        "name": "Seitenaufrufe gesamt",
+        "unit_of_measurement": "Aufrufe"
+      },
+      "top_today": {
+        "name": "Meistgelesen heute"
+      },
+      "top_7d": {
+        "name": "Meistgelesen 7 Tage"
+      },
+      "top_30d": {
+        "name": "Meistgelesen 30 Tage"
+      },
+      "channels": {
+        "name": "Wichtigster Kanal"
+      },
+      "referrers": {
+        "name": "Wichtigste verweisende Seite"
+      },
+      "countries": {
+        "name": "Häufigstes Land"
+      },
+      "devices": {
+        "name": "Häufigstes Gerät"
+      },
+      "browsers": {
+        "name": "Häufigster Browser"
+      },
+      "platforms": {
+        "name": "Häufigstes Betriebssystem"
+      },
+      "excluded_30d": {
+        "name": "Ausgeschlossene Zugriffe 30 Tage",
+        "unit_of_measurement": "Zugriffe"
+      },
+      "comments_pending": {
+        "name": "Kommentare wartend",
+        "unit_of_measurement": "Kommentare"
+      },
+      "comments_approved": {
+        "name": "Kommentare freigegeben",
+        "unit_of_measurement": "Kommentare"
+      },
+      "comments_today": {
+        "name": "Kommentare heute",
+        "unit_of_measurement": "Kommentare"
+      },
+      "comments_spam": {
+        "name": "Kommentare Spam",
+        "unit_of_measurement": "Kommentare"
+      },
+      "comments_trash": {
+        "name": "Kommentare im Papierkorb",
+        "unit_of_measurement": "Kommentare"
+      },
+      "posts_published": {
+        "name": "Beiträge veröffentlicht",
+        "unit_of_measurement": "Beiträge"
+      },
+      "posts_draft": {
+        "name": "Beiträge Entwürfe",
+        "unit_of_measurement": "Beiträge"
+      },
+      "posts_scheduled": {
+        "name": "Beiträge geplant",
+        "unit_of_measurement": "Beiträge"
+      },
+      "posts_pending": {
+        "name": "Beiträge ausstehend",
+        "unit_of_measurement": "Beiträge"
+      },
+      "posts_month": {
+        "name": "Beiträge diesen Monat",
+        "unit_of_measurement": "Beiträge"
+      },
+      "posts_year": {
+        "name": "Beiträge dieses Jahr",
+        "unit_of_measurement": "Beiträge"
+      },
+      "pages_published": {
+        "name": "Seiten veröffentlicht",
+        "unit_of_measurement": "Seiten"
+      },
+      "media": {
+        "name": "Medien",
+        "unit_of_measurement": "Dateien"
+      },
+      "categories": {
+        "name": "Kategorien",
+        "unit_of_measurement": "Kategorien"
+      },
+      "tags": {
+        "name": "Schlagwörter",
+        "unit_of_measurement": "Schlagwörter"
+      },
+      "users": {
+        "name": "Registrierte Benutzer",
+        "unit_of_measurement": "Benutzer"
+      },
+      "next_scheduled": {
+        "name": "Nächster geplanter Beitrag"
+      },
+      "last_post": {
+        "name": "Letzter Beitrag"
+      },
+      "days_since_last_post": {
+        "name": "Tage seit dem letzten Beitrag"
+      },
+      "wordpress_version": {
+        "name": "WordPress-Version"
+      },
+      "core_updates": {
+        "name": "WordPress-Update",
+        "unit_of_measurement": "Updates"
+      },
+      "plugin_updates": {
+        "name": "Plugin-Updates",
+        "unit_of_measurement": "Updates"
+      },
+      "theme_updates": {
+        "name": "Theme-Updates",
+        "unit_of_measurement": "Updates"
+      },
+      "active_plugins": {
+        "name": "Aktive Plugins",
+        "unit_of_measurement": "Plugins"
+      },
+      "active_theme": {
+        "name": "Aktives Theme"
       }
+    },
+    "calendar": {
+      "scheduled_posts": {
+        "name": "Geplante Beiträge"
+      }
+    },
+    "event": {
+      "new_comment": {
+        "name": "Neuer Kommentar wartet",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "pending_comment": "Wartender Kommentar"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zusätzliche Werte",
+        "description": "Jede Gruppe braucht eigene Leserechte (siehe Dokumentation, setup.sql). Fehlt ein Recht, ist nur diese Gruppe nicht verfügbar.",
+        "data": {
+          "statistics": "Erweiterte Statistik (lange Zeiträume, Ranglisten)",
+          "content": "Inhalte und Kommentare",
+          "maintenance": "Wartung (Version, Updates, Plugins)"
+        }
+      }
+    }
+  },
+  "issues": {
+    "group_statistics": {
+      "title": "{site}: Gruppe „erweiterte Statistik“ nicht verfügbar",
+      "description": "Dem Datenbankbenutzer fehlen Leserechte oder die Sichten sind nicht angelegt. Führe das Setup-SQL aus der Dokumentation (docs/setup.sql) aus oder schalte die Gruppe in den Optionen der Integration ab."
+    },
+    "group_content": {
+      "title": "{site}: Gruppe „Inhalte und Kommentare“ nicht verfügbar",
+      "description": "Dem Datenbankbenutzer fehlen Leserechte oder die Sichten sind nicht angelegt. Führe das Setup-SQL aus der Dokumentation (docs/setup.sql) aus oder schalte die Gruppe in den Optionen der Integration ab."
+    },
+    "group_maintenance": {
+      "title": "{site}: Gruppe „Wartung“ nicht verfügbar",
+      "description": "Dem Datenbankbenutzer fehlen Leserechte oder die Sichten sind nicht angelegt. Führe das Setup-SQL aus der Dokumentation (docs/setup.sql) aus oder schalte die Gruppe in den Optionen der Integration ab."
     }
   }
 }
