@@ -24,11 +24,11 @@ Einzelheiten, Attribute und **Beispiel-Automationen:** [docs/werte.md](docs/wert
 ## Installation
 Ab Home Assistant 2026.11 ist HACS als „Marketplace“ eingebaut.
 
-1. Einstellungen → Marketplace → oben rechts „Aus Link hinzufügen“.
-2. `Reluca/ha-wordpress-insights` eingeben und „Hinzufügen“ wählen. Falls nach dem Typ gefragt wird: „Integration“.
-3. „WordPress Insights“ auswählen, „Installieren“ und Home Assistant neu starten.
+1. Einstellungen → Marketplace öffnen und nach „WordPress Insights“ suchen.
+2. „WordPress Insights“ öffnen und „Installieren“ wählen (im Dialog noch einmal „Installieren“).
+3. Home Assistant neu starten, falls unter „Reparaturen“ dazu aufgefordert wird.
 
-Beim Hinzufügen kann Home Assistant eine Verbindung zu GitHub verlangen. Ohne Marketplace: Ordner `custom_components/wordpress_insights` in das Konfigurationsverzeichnis kopieren und neu starten.
+Ohne Marketplace: Ordner `custom_components/wordpress_insights` in das Konfigurationsverzeichnis kopieren und neu starten.
 
 ## Einrichtung
 
@@ -88,7 +88,7 @@ Home Assistant integration that reads visitor figures of **WP Statistics** and, 
 
 **Requirements:** Home Assistant 2026.11+, WP Statistics 14.x (tested with WordPress 7.2 and WP Statistics 14.17.3), no multisite, a reachable database and a read-only database user.
 
-**Install:** Settings → Marketplace → Add from link → `Reluca/ha-wordpress-insights`, install, restart. Then add the integration under Settings → Devices & services. Basic sensors need `SELECT (ID, last_counter, hits)` on `wp_statistics_visitor`; optional groups need [docs/setup.sql](docs/setup.sql) and are enabled via "Configure".
+**Install:** Settings → Marketplace, search for "WordPress Insights", select Install, and restart if Home Assistant asks for it. Then add the integration under Settings → Devices & services. Basic sensors need `SELECT (ID, last_counter, hits)` on `wp_statistics_visitor`; optional groups need [docs/setup.sql](docs/setup.sql) and are enabled via "Configure".
 
 **Details, permissions, privacy, limitations and example automations:** [docs/values.en.md](docs/values.en.md)
 

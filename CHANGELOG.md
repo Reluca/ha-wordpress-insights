@@ -1,5 +1,8 @@
 # Changelog
 
+## Unveröffentlicht
+- Doku: Installation über die Suche im Marketplace beschrieben (im HACS-Standard enthalten, T-258)
+
 ## 0.2.0 – 2026-12-28
 - Drei zuschaltbare Gruppen (Optionen): erweiterte Statistik, Inhalte und Kommentare, Wartung (T-235)
 - Kalender der geplanten Beiträge, Ereignis für neue wartende Kommentare, Reparaturhinweis bei fehlenden Rechten
